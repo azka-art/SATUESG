@@ -1,0 +1,3250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SATU ESG - ReguLink AI Platform (Enhanced Demo)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --secondary: #10b981;
+            --secondary-dark: #059669;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --bg-gray: #f1f5f9;
+            --text-dark: #1e293b;
+            --text-gray: #64748b;
+            --text-light: #94a3b8;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ====== UTILITY CLASSES ====== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .text-center { text-align: center; }
+        .text-sm { font-size: 0.875rem; }
+        .text-xs { font-size: 0.75rem; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-4 { margin-bottom: 2rem; }
+        .mt-2 { margin-top: 1rem; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-2 { gap: 1rem; }
+
+        /* ====== LOGIN SCREEN ====== */
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-screen::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.05"><path d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/></g></g></svg>');
+            animation: bgScroll 20s linear infinite;
+        }
+
+        @keyframes bgScroll {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-30px, -30px); }
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 16px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 440px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-logo {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        .login-title {
+            font-size: 1.875rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-subtitle {
+            color: var(--text-gray);
+            font-size: 0.9375rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 0.875rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9375rem;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .form-checkbox input {
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9375rem;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .demo-credentials {
+            background: #fef3c7;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        .demo-credentials strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #92400e;
+        }
+
+        /* ====== ONBOARDING SCREEN ====== */
+        .onboarding-screen {
+            min-height: 100vh;
+            background: var(--bg-light);
+            padding: 2rem;
+        }
+
+        .onboarding-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .onboarding-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .onboarding-progress::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border);
+            z-index: 0;
+        }
+
+        .onboarding-progress-bar {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            height: 2px;
+            background: var(--primary);
+            z-index: 1;
+            transition: width 0.3s;
+        }
+
+        .onboarding-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--text-gray);
+            transition: all 0.3s;
+        }
+
+        .onboarding-step.active .step-circle,
+        .onboarding-step.completed .step-circle {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.875rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .onboarding-step.active .step-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .onboarding-card {
+            background: white;
+            border-radius: 16px;
+            padding: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .onboarding-title {
+            font-size: 1.875rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .onboarding-description {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9375rem;
+            transition: all 0.2s;
+            font-family: inherit;
+            background: white;
+            cursor: pointer;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .checkbox-card {
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .checkbox-card:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .checkbox-card input:checked + label {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        /* ====== APP LAYOUT ====== */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-white);
+            border-right: 1px solid var(--border);
+            padding: 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.125rem;
+        }
+
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-section-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+            padding: 0 1rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.25rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-gray);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(16, 185, 129, 0.1));
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            background: var(--accent);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.125rem 0.5rem;
+            border-radius: 12px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+
+        /* Top Bar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .company-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .company-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .company-name {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 1.0625rem;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .notification-btn {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--bg-light);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .notification-btn:hover {
+            background: var(--border);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: var(--danger);
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-menu:hover {
+            background: var(--bg-light);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--text-dark);
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 2rem;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .content-screen {
+            display: none;
+        }
+
+        .content-screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(10px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-description {
+            color: var(--text-gray);
+            font-size: 1rem;
+        }
+
+        .page-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-header {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-body {
+            color: var(--text-gray);
+        }
+
+        .card-footer {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.primary {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(37, 99, 235, 0.05));
+            color: var(--primary);
+        }
+
+        .stat-icon.success {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05));
+            color: var(--secondary);
+        }
+
+        .stat-icon.warning {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
+            color: var(--accent);
+        }
+
+        .stat-icon.danger {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05));
+            color: var(--danger);
+        }
+
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .stat-trend.up {
+            color: var(--secondary);
+        }
+
+        .stat-trend.down {
+            color: var(--danger);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .badge-primary {
+            background: #eff6ff;
+            color: var(--primary);
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-info {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.9375rem;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+        }
+
+        .alert-danger {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg-white);
+            border: 3px solid var(--primary);
+        }
+
+        .timeline-content {
+            background: var(--bg-white);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-date {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+        }
+
+        /* Search Bar */
+        .search-bar {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-gray);
+            font-size: 1.25rem;
+        }
+
+        /* Filters */
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            padding: 0.5rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-white);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .filter-chip.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--bg-light);
+        }
+
+        th {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9375rem;
+        }
+
+        tbody tr:hover {
+            background: var(--bg-light);
+        }
+
+        /* Knowledge Graph */
+        .graph-container {
+            background: var(--bg-white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .graph-controls {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .graph-svg {
+            width: 100%;
+            height: 500px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: linear-gradient(to bottom, #fafafa, #ffffff);
+        }
+
+        /* Chat Interface */
+        .chat-container {
+            background: var(--bg-white);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chat-message {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .chat-message.user {
+            flex-direction: row-reverse;
+        }
+
+        .chat-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .chat-message.user .chat-avatar {
+            background: var(--bg-gray);
+            color: var(--text-dark);
+        }
+
+        .chat-bubble {
+            max-width: 70%;
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            background: var(--bg-light);
+        }
+
+        .chat-message.user .chat-bubble {
+            background: var(--primary);
+            color: white;
+        }
+
+        .chat-input-container {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.9375rem;
+            font-family: inherit;
+            resize: none;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .chat-send-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chat-send-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Loading State */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state-description {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .topbar {
+                padding: 1rem;
+            }
+            
+            .content-area {
+                padding: 1rem;
+            }
+        }
+
+        /* LEFT SIDE - Visual/Branding */
+        .login-visual {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visual-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 500px;
+        }
+
+        .logo-large {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo-large .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .logo-large h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .visual-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .visual-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 1.0625rem;
+            font-weight: 500;
+        }
+
+        .feature-icon {
+            font-size: 1.75rem;
+        }
+
+        /* RIGHT SIDE - Login Form */
+        .login-form-section {
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 16px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .login-header h2 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.75rem;
+        }
+
+        .login-header p {
+            color: var(--text-gray);
+            margin: 0 0 2rem 0;
+        }
+
+        /* Password Wrapper with Toggle */
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.25rem;
+            padding: 0.5rem;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+
+        .password-toggle:hover {
+            opacity: 1;
+        }
+
+        /* Form Footer */
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        .forgot-password {
+            color: var(--primary);
+            font-size: 0.875rem;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        /* Button Loading State */
+        .btn-loading {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .loading {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Demo Info (Collapsible) */
+        .demo-info {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #fef3c7;
+            border-radius: 8px;
+            border: 1px solid #fbbf24;
+        }
+
+        .demo-info summary {
+            cursor: pointer;
+            color: var(--warning);
+            font-size: 0.875rem;
+            font-weight: 600;
+            list-style: none;
+        }
+
+        .demo-info summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .demo-credentials {
+            margin-top: 0.75rem;
+            font-size: 0.875rem;
+        }
+
+        .demo-credentials code {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Login Footer */
+        .login-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.875rem;
+            color: var(--text-gray);
+        }
+
+        .login-footer a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Error State */
+        .form-input.error {
+            border-color: var(--danger);
+        }
+
+        .error-message {
+            color: var(--danger);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .login-screen {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-visual {
+                display: none;
+            }
+            
+            .login-form-section {
+                min-height: 100vh;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .login-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN SCREEN - IMPROVED VERSION -->
+    <div id="login-screen" class="screen active login-screen">
+        <!-- LEFT SIDE - Visual/Branding -->
+        <div class="login-visual">
+            <div class="visual-content">
+                <div class="logo-large">
+                    <div class="logo-icon">SE</div>
+                    <h1>SATU ESG</h1>
+                </div>
+                <h2 class="visual-title">Platform Integrasi Regulasi Keberlanjutan Indonesia</h2>
+                <div class="visual-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">📊</span>
+                        <span>Knowledge Graph Interaktif</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🤖</span>
+                        <span>AI-Powered Guidance</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🇮🇩</span>
+                        <span>Compliance Otomatis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- RIGHT SIDE - Login Form -->
+        <div class="login-form-section">
+            <div class="login-card">
+                <div class="login-header">
+                    <h2>Masuk ke Platform</h2>
+                    <p>Kelola compliance ESG perusahaan Anda</p>
+                </div>
+
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input 
+                            type="email" 
+                            id="login-email"
+                            class="form-input" 
+                            placeholder="nama@perusahaan.com" 
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="password-wrapper">
+                            <input 
+                                type="password" 
+                                id="login-password"
+                                class="form-input" 
+                                placeholder="Masukkan password" 
+                                required
+                                minlength="6">
+                            <button type="button" class="password-toggle" onclick="togglePassword('login-password')">
+                                👁️
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-footer">
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="remember">
+                            <label for="remember">Ingat saya</label>
+                        </div>
+                        <a href="#" class="forgot-password" onclick="showForgotPassword(event)">Lupa password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-text">Masuk ke Platform</span>
+                        <span class="btn-loading" style="display: none;">
+                            <div class="loading"></div>
+                        </span>
+                    </button>
+
+                    <!-- Demo Access (Collapsible) -->
+                    <details class="demo-info">
+                        <summary>🎭 Demo Access</summary>
+                        <div class="demo-credentials">
+                            <strong>Testing Credentials:</strong>
+                            <div style="color: #78350f; margin-top: 0.5rem;">
+                                Email: <code>demo@company.com</code><br>
+                                Password: <code>demo123</code>
+                            </div>
+                        </div>
+                    </details>
+
+                    <div class="login-footer">
+                        <p>Belum punya akun? <a href="#register" onclick="showRegister(event)">Daftar sekarang</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ONBOARDING SCREEN -->
+    <div id="onboarding-screen" class="screen onboarding-screen">
+        <div class="onboarding-container">
+            <div class="onboarding-progress">
+                <div class="onboarding-progress-bar" style="width: 50%"></div>
+                <div class="onboarding-step active">
+                    <div class="step-circle">1</div>
+                    <span class="step-label">Profil Perusahaan</span>
+                </div>
+                <div class="onboarding-step">
+                    <div class="step-circle">2</div>
+                    <span class="step-label">Konfigurasi Regulasi</span>
+                </div>
+                <div class="onboarding-step">
+                    <div class="step-circle">3</div>
+                    <span class="step-label">Selesai</span>
+                </div>
+            </div>
+
+            <div class="onboarding-card">
+                <h2 class="onboarding-title">Profil Sektor Perusahaan</h2>
+                <p class="onboarding-description">
+                    Bantu kami memahami bisnis Anda agar dapat memberikan rekomendasi regulasi yang paling relevan
+                </p>
+
+                <form id="onboarding-form" onsubmit="handleOnboarding(event)">
+                    <div class="form-group">
+                        <label class="form-label">Nama Perusahaan</label>
+                        <input type="text" class="form-input" placeholder="PT Tekstil Jaya Tbk" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Pilih Sektor (KBLI 2020)</label>
+                        <select class="form-select" required>
+                            <option value="">-- Pilih Sektor --</option>
+                            <option value="13">13 - Industri Tekstil</option>
+                            <option value="24">24 - Industri Logam Dasar</option>
+                            <option value="35">35 - Pengadaan Listrik, Gas, Uap/Air Panas</option>
+                            <option value="64">64 - Jasa Keuangan</option>
+                            <option value="10">10 - Industri Makanan</option>
+                            <option value="11">11 - Industri Minuman</option>
+                            <option value="20">20 - Industri Kimia</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Skala Perusahaan</label>
+                        <select class="form-select" required>
+                            <option value="">-- Pilih Skala --</option>
+                            <option value="sme">UKM / SME</option>
+                            <option value="large">Perusahaan Besar (Non-Emiten)</option>
+                            <option value="public">Emiten / Perusahaan Publik</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Status Kepatuhan</label>
+                        <div class="checkbox-grid">
+                            <div class="checkbox-card">
+                                <input type="checkbox" id="proper" name="compliance" value="proper">
+                                <label for="proper">
+                                    <strong style="display: block;">Peserta PROPER</strong>
+                                    <small style="color: var(--text-gray);">Penilaian KLHK</small>
+                                </label>
+                            </div>
+                            <div class="checkbox-card">
+                                <input type="checkbox" id="pojk" name="compliance" value="pojk">
+                                <label for="pojk">
+                                    <strong style="display: block;">Emiten BEI (POJK 51)</strong>
+                                    <small style="color: var(--text-gray);">Wajib Lapor OJK</small>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <span>ℹ️</span>
+                        <div>
+                            <strong>Privasi Terjamin</strong><br>
+                            Data Anda dienkripsi dan hanya digunakan untuk memberikan rekomendasi regulasi yang relevan
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="skipOnboarding()">
+                            Lewati untuk Sekarang
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            Lanjutkan →
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="app-container" class="screen app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">SE</div>
+                <span>SATU ESG</span>
+            </div>
+
+            <nav>
+                <div class="nav-section">
+                    <div class="nav-section-title">Menu Utama</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a class="nav-link active" data-screen="dashboard" onclick="navigateTo('dashboard')">
+                                <span class="nav-icon">📊</span>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-screen="search" onclick="navigateTo('search')">
+                                <span class="nav-icon">🔍</span>
+                                <span>Smart Search & Q&A</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-screen="graph" onclick="navigateTo('graph')">
+                                <span class="nav-icon">🕸️</span>
+                                <span>Knowledge Graph</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-screen="checklist" onclick="navigateTo('checklist')">
+                                <span class="nav-icon">✅</span>
+                                <span>Compliance Checklist</span>
+                                <span class="nav-badge">8</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Analisis</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a class="nav-link" data-screen="mapping" onclick="navigateTo('mapping')">
+                                <span class="nav-icon">🌐</span>
+                                <span>Global Mapping</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-screen="insights" onclick="navigateTo('insights')">
+                                <span class="nav-icon">📈</span>
+                                <span>ESGI Insights</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Pengaturan</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a class="nav-link" data-screen="settings" onclick="navigateTo('settings')">
+                                <span class="nav-icon">⚙️</span>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="topbar">
+                <div class="company-info">
+                    <div class="company-icon">PT</div>
+                    <div>
+                        <div class="company-name">PT Tekstil Jaya Tbk</div>
+                        <div style="font-size: 0.75rem; color: var(--text-gray);">Industri Tekstil • KBLI 13</div>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="notification-btn">
+                        <span class="notification-badge"></span>
+                        🔔
+                    </button>
+                    <div class="user-menu">
+                        <div class="user-details">
+                            <div class="user-name">Budi Santoso</div>
+                            <div class="user-role">Compliance Manager</div>
+                        </div>
+                        <div class="user-avatar">BS</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                
+                <!-- DASHBOARD SCREEN -->
+                <div id="dashboard-screen" class="content-screen active">
+                    <div class="page-header">
+                        <h1 class="page-title">Dashboard Kepatuhan</h1>
+                        <p class="page-description">
+                            Ringkasan status kepatuhan regulasi keberlanjutan perusahaan Anda
+                        </p>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon primary">📋</div>
+                                <div class="stat-trend up">
+                                    ↑ 12%
+                                </div>
+                            </div>
+                            <div class="stat-value">126</div>
+                            <div class="stat-label">Kewajiban Aktif</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon success">✓</div>
+                                <div class="stat-trend up">
+                                    ↑ 8%
+                                </div>
+                            </div>
+                            <div class="stat-value">103</div>
+                            <div class="stat-label">Selesai</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon warning">⏱️</div>
+                                <div class="stat-trend down">
+                                    ↓ 3
+                                </div>
+                            </div>
+                            <div class="stat-value">15</div>
+                            <div class="stat-label">Dalam Proses</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon danger">⚠️</div>
+                                <div class="stat-trend down">
+                                    ↓ 2
+                                </div>
+                            </div>
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Butuh Perhatian</div>
+                        </div>
+                    </div>
+
+                    <!-- Alerts -->
+                    <div class="alert alert-warning">
+                        <span style="font-size: 1.5rem;">⚠️</span>
+                        <div>
+                            <strong>Deadline Approaching</strong><br>
+                            Laporan Keberlanjutan Tahunan jatuh tempo dalam 14 hari (30 Juni 2025). 
+                            <a href="#" style="color: inherit; font-weight: 600;" onclick="navigateTo('checklist')">Lihat checklist →</a>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <span style="font-size: 1.5rem;">📢</span>
+                        <div>
+                            <strong>Regulasi Baru</strong><br>
+                            POJK No. 8/POJK.03/2025 tentang Pengungkapan Risiko Iklim telah diterbitkan.
+                            <a href="#" style="color: inherit; font-weight: 600;" onclick="navigateTo('search')">Pelajari lebih lanjut →</a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card">
+                        <div class="card-header">Quick Actions</div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                            <button class="btn btn-primary" onclick="navigateTo('search')">
+                                🔍 Ajukan Pertanyaan Regulasi
+                            </button>
+                            <button class="btn btn-primary" onclick="navigateTo('checklist')">
+                                ✅ Generate Compliance Checklist
+                            </button>
+                            <button class="btn btn-primary" onclick="navigateTo('mapping')">
+                                🌐 Mapping ke GRI/IFRS S2
+                            </button>
+                            <button class="btn btn-secondary">
+                                📥 Export Dashboard
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="card">
+                        <div class="card-header">Timeline & Alert Kepatuhan</div>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <div class="timeline-title">
+                                        <span class="badge badge-danger">Urgent</span>
+                                        Deadline Laporan Keberlanjutan
+                                    </div>
+                                    <div class="timeline-date">Jatuh tempo: 30 Juni 2025 (14 hari lagi)</div>
+                                    <div style="margin-top: 0.5rem; font-size: 0.875rem;">
+                                        Laporan keberlanjutan sesuai POJK 51 harus diserahkan ke OJK paling lambat 30 Juni
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <div class="timeline-title">
+                                        <span class="badge badge-warning">Upcoming</span>
+                                        Penilaian PROPER 2024-2025
+                                    </div>
+                                    <div class="timeline-date">Target: 31 Juli 2025</div>
+                                    <div style="margin-top: 0.5rem; font-size: 0.875rem;">
+                                        Persiapan dokumen untuk penilaian PROPER periode 2024-2025
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <div class="timeline-title">
+                                        <span class="badge badge-info">Info</span>
+                                        Update Regulasi - POJK Baru
+                                    </div>
+                                    <div class="timeline-date">Diterbitkan: 15 Mei 2025</div>
+                                    <div style="margin-top: 0.5rem; font-size: 0.875rem;">
+                                        POJK No. 8/2025 tentang Pengungkapan Risiko Iklim telah diterbitkan
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ESGI Score Overview -->
+                    <div class="card">
+                        <div class="card-header">
+                            ESGI Score Overview
+                            <button class="btn btn-sm btn-secondary" onclick="navigateTo('insights')">
+                                Lihat Detail →
+                            </button>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);">72</div>
+                                <div style="font-size: 0.875rem; color: var(--text-gray);">ESGI Score</div>
+                                <div style="font-size: 0.75rem; color: var(--text-gray); margin-top: 0.25rem;">
+                                    ↑ 5 poin vs Q4 2024
+                                </div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: 800; color: var(--secondary);">68</div>
+                                <div style="font-size: 0.875rem; color: var(--text-gray);">Rata-rata Sektor</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: 800; color: var(--accent);">+4</div>
+                                <div style="font-size: 0.875rem; color: var(--text-gray);">Gap vs Sektor</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- SMART SEARCH SCREEN -->
+                <div id="search-screen" class="content-screen">
+                    <div class="page-header">
+                        <h1 class="page-title">Smart Search & Q&A</h1>
+                        <p class="page-description">
+                            Tanyakan apa saja tentang regulasi keberlanjutan dalam bahasa natural
+                        </p>
+                    </div>
+
+                    <!-- Search Interface -->
+                    <div class="card">
+                        <div class="search-bar">
+                            <span class="search-icon">🔍</span>
+                            <input 
+                                type="text" 
+                                class="search-input" 
+                                placeholder="Contoh: Apa sanksi jika terlambat lapor PROPER? atau Bagaimana cara menghitung emisi GRK Scope 1?"
+                                id="search-query"
+                            >
+                        </div>
+
+                        <div class="filter-bar">
+                            <div class="filter-chip active">Semua</div>
+                            <div class="filter-chip">POJK</div>
+                            <div class="filter-chip">PROPER / KLHK</div>
+                            <div class="filter-chip">Peraturan Daerah</div>
+                            <div class="filter-chip">IFRS S2 / GRI</div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="performSearch()">
+                            Cari Jawaban
+                        </button>
+                    </div>
+
+                    <!-- Search Results (Hidden by default) -->
+                    <div id="search-results" style="display: none;">
+                        <!-- AI Answer -->
+                        <div class="card">
+                            <div class="card-header">
+                                <span>🤖 Jawaban AI</span>
+                                <span class="badge badge-success">Verified Sources</span>
+                            </div>
+                            <div class="card-body">
+                                <p style="font-size: 1rem; line-height: 1.8; color: var(--text-dark);">
+                                    Berdasarkan regulasi PROPER KLHK, <strong>sanksi administratif</strong> untuk keterlambatan 
+                                    pelaporan meliputi:
+                                </p>
+                                <ul style="margin: 1rem 0; padding-left: 1.5rem; line-height: 1.8;">
+                                    <li>Teguran tertulis dari KLHK</li>
+                                    <li>Penurunan peringkat PROPER menjadi Merah atau Hitam</li>
+                                    <li>Pembatasan atau pembekuan kegiatan usaha</li>
+                                    <li>Denda administratif sesuai Pasal X UU 32/2009</li>
+                                </ul>
+                                <p style="font-size: 1rem; line-height: 1.8; color: var(--text-dark);">
+                                    Perusahaan juga dapat menghadapi <strong>pemeriksaan khusus</strong> dan 
+                                    <strong>pengawasan intensif</strong> oleh pejabat pengawas lingkungan hidup.
+                                </p>
+                            </div>
+                            <div class="card-footer">
+                                <button class="btn btn-primary btn-sm" onclick="alert('Fitur ini akan menambahkan ke checklist')">
+                                    ➕ Tambah ke Checklist
+                                </button>
+                                <button class="btn btn-secondary btn-sm">
+                                    💾 Simpan sebagai Catatan
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Source Documents -->
+                        <div class="card">
+                            <div class="card-header">📚 Sumber Referensi</div>
+                            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                <div style="padding: 1rem; background: var(--bg-light); border-radius: 8px; border-left: 4px solid var(--primary);">
+                                    <div style="font-weight: 600; margin-bottom: 0.5rem;">
+                                        POJK 51 Pasal 10 ayat (2)
+                                    </div>
+                                    <div style="font-size: 0.875rem; color: var(--text-gray); margin-bottom: 0.5rem;">
+                                        POJK 51/POJK.03/2017 tentang Keuangan Berkelanjutan
+                                    </div>
+                                    <div style="font-size: 0.875rem; line-height: 1.6;">
+                                        "Lembaga Jasa Keuangan wajib menyampaikan Laporan Keberlanjutan kepada OJK 
+                                        paling lambat 6 (enam) bulan setelah tahun buku berakhir..."
+                                    </div>
+                                    <div style="margin-top: 0.75rem;">
+                                        <a href="#" class="btn btn-sm btn-secondary">📄 Lihat Detail Pasal</a>
+                                        <a href="#" class="btn btn-sm btn-secondary">📌 Pin ke Case</a>
+                                    </div>
+                                </div>
+
+                                <div style="padding: 1rem; background: var(--bg-light); border-radius: 8px; border-left: 4px solid var(--secondary);">
+                                    <div style="font-weight: 600; margin-bottom: 0.5rem;">
+                                        Permen LHK P.12/2020
+                                    </div>
+                                    <div style="font-size: 0.875rem; color: var(--text-gray); margin-bottom: 0.5rem;">
+                                        Penilaian Peringkat Kinerja Perusahaan (PROPER)
+                                    </div>
+                                    <div style="font-size: 0.875rem; line-height: 1.6;">
+                                        "Perusahaan yang tidak menyampaikan dokumen PROPER sesuai jadwal 
+                                        akan diberikan peringkat Hitam dan dikenakan sanksi administratif..."
+                                    </div>
+                                    <div style="margin-top: 0.75rem;">
+                                        <a href="#" class="btn btn-sm btn-secondary">📄 Lihat Detail Pasal</a>
+                                        <a href="#" class="btn btn-sm btn-secondary">📌 Pin ke Case</a>
+                                    </div>
+                                </div>
+
+                                <div style="padding: 1rem; background: var(--bg-light); border-radius: 8px; border-left: 4px solid var(--accent);">
+                                    <div style="font-weight: 600; margin-bottom: 0.5rem;">
+                                        UU 32/2009 Pasal 76
+                                    </div>
+                                    <div style="font-size: 0.875rem; color: var(--text-gray); margin-bottom: 0.5rem;">
+                                        Perlindungan dan Pengelolaan Lingkungan Hidup
+                                    </div>
+                                    <div style="font-size: 0.875rem; line-height: 1.6;">
+                                        "Menteri, gubernur, atau bupati/walikota menerapkan sanksi administratif 
+                                        berupa teguran tertulis, paksaan pemerintah, pembekuan izin, atau pencabutan izin..."
+                                    </div>
+                                    <div style="margin-top: 0.75rem;">
+                                        <a href="#" class="btn btn-sm btn-secondary">📄 Lihat Detail Pasal</a>
+                                        <a href="#" class="btn btn-sm btn-secondary">📌 Pin ke Case</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat with AI -->
+                        <div class="card">
+                            <div class="card-header">💬 Tanya Lebih Lanjut</div>
+                            <div class="chat-container">
+                                <div class="chat-messages" id="chat-messages">
+                                    <div class="chat-message">
+                                        <div class="chat-avatar">AI</div>
+                                        <div class="chat-bubble">
+                                            Saya sudah menjawab pertanyaan Anda tentang sanksi keterlambatan laporan PROPER. 
+                                            Ada yang ingin ditanyakan lebih lanjut?
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="chat-input-container">
+                                    <textarea 
+                                        class="chat-input" 
+                                        placeholder="Tanyakan follow-up question..." 
+                                        rows="2"
+                                        id="chat-input"
+                                    ></textarea>
+                                    <button class="chat-send-btn" onclick="sendChatMessage()">
+                                        Kirim
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Example Questions -->
+                    <div class="card">
+                        <div class="card-header">💡 Contoh Pertanyaan</div>
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                            <button class="btn btn-secondary" onclick="fillSearchQuery('Apa kewajiban pelaporan emisi GRK untuk sektor tekstil?')" style="justify-content: flex-start; text-align: left;">
+                                "Apa kewajiban pelaporan emisi GRK untuk sektor tekstil?"
+                            </button>
+                            <button class="btn btn-secondary" onclick="fillSearchQuery('Bagaimana cara mapping POJK 51 ke GRI Standards?')" style="justify-content: flex-start; text-align: left;">
+                                "Bagaimana cara mapping POJK 51 ke GRI Standards?"
+                            </button>
+                            <button class="btn btn-secondary" onclick="fillSearchQuery('Apa perbedaan PROPER Biru, Hijau, dan Emas?')" style="justify-content: flex-start; text-align: left;">
+                                "Apa perbedaan PROPER Biru, Hijau, dan Emas?"
+                            </button>
+                            <button class="btn btn-secondary" onclick="fillSearchQuery('Dokumen apa saja yang dibutuhkan untuk Laporan Keberlanjutan?')" style="justify-content: flex-start; text-align: left;">
+                                "Dokumen apa saja yang dibutuhkan untuk Laporan Keberlanjutan?"
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- KNOWLEDGE GRAPH SCREEN -->
+                <div id="graph-screen" class="content-screen">
+                    <div class="page-header">
+                        <h1 class="page-title">Knowledge Graph Regulasi</h1>
+                        <p class="page-description">
+                            Eksplorasi hubungan antar regulasi keberlanjutan secara visual dan interaktif
+                        </p>
+                    </div>
+
+                    <div class="graph-container">
+                        <div class="graph-controls">
+                            <button class="btn btn-sm btn-primary">🎯 Highlight Sektor Tekstil</button>
+                            <button class="btn btn-sm btn-primary">🌐 Highlight Koneksi ke IFRS S2</button>
+                            <button class="btn btn-sm btn-primary">🌿 Highlight Koneksi ke PROPER</button>
+                            <button class="btn btn-sm btn-secondary">🔍 Zoom In</button>
+                            <button class="btn btn-sm btn-secondary">🔎 Zoom Out</button>
+                            <button class="btn btn-sm btn-secondary">↻ Reset View</button>
+                        </div>
+
+                        <svg id="knowledge-graph" class="graph-svg">
+                            <!-- SVG content will be rendered by JavaScript -->
+                            <defs>
+                                <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                    <polygon points="0 0, 10 3, 0 6" fill="#cbd5e1" />
+                                </marker>
+                            </defs>
+                        </svg>
+
+                        <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 16px; height: 16px; background: #3b82f6; border-radius: 50%;"></div>
+                                <span style="font-size: 0.875rem;">UU (Undang-Undang)</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 16px; height: 16px; background: #10b981; border-radius: 50%;"></div>
+                                <span style="font-size: 0.875rem;">POJK (Peraturan OJK)</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 16px; height: 16px; background: #f59e0b; border-radius: 50%;"></div>
+                                <span style="font-size: 0.875rem;">PROPER (KLHK)</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 16px; height: 16px; background: #8b5cf6; border-radius: 50%;"></div>
+                                <span style="font-size: 0.875rem;">Standar Global (GRI/IFRS/TCFD)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Node Detail Panel -->
+                    <div id="node-detail" class="card">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">👆</div>
+                            <div class="empty-state-title">Klik Node untuk Melihat Detail</div>
+                            <div class="empty-state-description">
+                                Pilih salah satu node pada knowledge graph di atas untuk melihat informasi detail regulasi
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COMPLIANCE CHECKLIST SCREEN -->
+                <div id="checklist-screen" class="content-screen">
+                    <div class="page-header">
+                        <h1 class="page-title">Compliance Checklist</h1>
+                        <p class="page-description">
+                            Kelola dan pantau kewajiban kepatuhan regulasi secara sistematis
+                        </p>
+                        <div class="page-actions">
+                            <button class="btn btn-primary">
+                                ➕ Generate dari Regulasi
+                            </button>
+                            <button class="btn btn-primary">
+                                ➕ Tambah Kewajiban Manual
+                            </button>
+                            <button class="btn btn-secondary">
+                                📥 Export ke Excel
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="card">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                            <div class="form-group">
+                                <label class="form-label">Tahun Laporan</label>
+                                <select class="form-select">
+                                    <option>2025</option>
+                                    <option>2024</option>
+                                    <option>2023</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Status</label>
+                                <select class="form-select">
+                                    <option>Semua Status</option>
+                                    <option>Belum Dimulai</option>
+                                    <option>Dalam Proses</option>
+                                    <option>Selesai</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Sumber Regulasi</label>
+                                <select class="form-select">
+                                    <option>Semua Regulasi</option>
+                                    <option>POJK</option>
+                                    <option>PROPER</option>
+                                    <option>Perda</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Checklist Table -->
+                    <div class="card">
+                        <div class="card-header">
+                            Compliance Checklist - Laporan Keberlanjutan 2025
+                            <span class="badge badge-primary">126 Items</span>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th style="width: 40px;">
+                                            <input type="checkbox">
+                                        </th>
+                                        <th>Kewajiban</th>
+                                        <th>Sumber Regulasi</th>
+                                        <th>PIC</th>
+                                        <th>Batas Waktu</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox">
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">Laporan Emisi GRK Scope 1 & 2</div>
+                                            <div style="font-size: 0.75rem; color: var(--text-gray);">
+                                                Pengungkapan emisi langsung dan tidak langsung
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-primary">POJK 51</span>
+                                        </td>
+                                        <td>Siti Rahman</td>
+                                        <td>30 Jun 2025</td>
+                                        <td>
+                                            <span class="badge badge-warning">Proses</span>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-sm btn-secondary">Detail</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" checked>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">Dokumen Kebijakan Lingkungan</div>
+                                            <div style="font-size: 0.75rem; color: var(--text-gray);">
+                                                Upload kebijakan pengelolaan lingkungan perusahaan
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-warning">PROPER</span>
+                                        </td>
+                                        <td>Ahmad Wijaya</td>
+                                        <td>31 Jul 2025</td>
+                                        <td>
+                                            <span class="badge badge-success">Selesai</span>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-sm btn-secondary">Detail</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox">
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">Pengungkapan Risiko Iklim</div>
+                                            <div style="font-size: 0.75rem; color: var(--text-gray);">
+                                                Identifikasi risiko fisik dan transisi
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-primary">POJK 51</span>
+                                        </td>
+                                        <td>Budi Santoso</td>
+                                        <td>30 Jun 2025</td>
+                                        <td>
+                                            <span class="badge badge-danger">Belum</span>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-sm btn-secondary">Detail</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" checked>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">Laporan Pengelolaan Limbah B3</div>
+                                            <div style="font-size: 0.75rem; color: var(--text-gray);">
+                                                Data volume dan metode pengelolaan limbah B3
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-warning">PROPER</span>
+                                        </td>
+                                        <td>Dewi Lestari</td>
+                                        <td>31 Jul 2025</td>
+                                        <td>
+                                            <span class="badge badge-success">Selesai</span>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-sm btn-secondary">Detail</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox">
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">Program Pengembangan Karyawan</div>
+                                            <div style="font-size: 0.75rem; color: var(--text-gray);">
+                                                Dokumentasi program pelatihan dan pengembangan SDM
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-primary">POJK 51</span>
+                                        </td>
+                                        <td>Rina Kusuma</td>
+                                        <td>30 Jun 2025</td>
+                                        <td>
+                                            <span class="badge badge-warning">Proses</span>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-sm btn-secondary">Detail</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" checked>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 600;">Laporan Konsumsi Energi</div>
+                                            <div style="font-size: 0.75rem; color: var(--text-gray);">
+                                                Total konsumsi listrik, gas, dan bahan bakar
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-warning">PROPER</span>
+                                        </td>
+                                        <td>Agus Pramono</td>
+                                        <td>31 Jul 2025</td>
+                                        <td>
+                                            <span class="badge badge-success">Selesai</span>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-sm btn-secondary">Detail</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="card-footer">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div style="font-size: 0.875rem; color: var(--text-gray);">
+                                    Menampilkan 1-6 dari 126 kewajiban
+                                </div>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <button class="btn btn-sm btn-secondary">← Sebelumnya</button>
+                                    <button class="btn btn-sm btn-secondary">1</button>
+                                    <button class="btn btn-sm btn-primary">2</button>
+                                    <button class="btn btn-sm btn-secondary">3</button>
+                                    <button class="btn btn-sm btn-secondary">...</button>
+                                    <button class="btn btn-sm btn-secondary">21</button>
+                                    <button class="btn btn-sm btn-secondary">Selanjutnya →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GLOBAL MAPPING SCREEN -->
+                <div id="mapping-screen" class="content-screen">
+                    <div class="page-header">
+                        <h1 class="page-title">Global Mapping: Lokal ↔ Global</h1>
+                        <p class="page-description">
+                            Peta kesesuaian antara regulasi lokal (POJK/PROPER) dengan standar global (GRI/IFRS S2)
+                        </p>
+                    </div>
+
+                    <!-- Toggle Direction -->
+                    <div class="card">
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <span style="font-weight: 600;">Arah Mapping:</span>
+                            <button class="btn btn-primary">
+                                🇮🇩 Lokal → Global
+                            </button>
+                            <button class="btn btn-secondary">
+                                🌐 Global → Lokal
+                            </button>
+                            <div style="margin-left: auto; display: flex; gap: 0.5rem;">
+                                <select class="form-select" style="width: auto;">
+                                    <option>Standar: GRI Standards</option>
+                                    <option>Standar: IFRS S2</option>
+                                    <option>Standar: TCFD</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mapping Matrix -->
+                    <div class="card">
+                        <div class="card-header">
+                            Matriks Pemetaan Regulasi
+                            <button class="btn btn-sm btn-secondary">📥 Download Mapping (Excel)</button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Kewajiban Lokal</th>
+                                        <th>Sumber</th>
+                                        <th>Indikator Global</th>
+                                        <th>Standar</th>
+                                        <th>Level Kesesuaian</th>
+                                        <th>Catatan Gap</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <strong>Pengungkapan Emisi GRK Scope 1</strong>
+                                        </td>
+                                        <td><span class="badge badge-primary">POJK 51</span></td>
+                                        <td>GRI 305-1: Direct (Scope 1) GHG Emissions</td>
+                                        <td><span class="badge badge-info">GRI</span></td>
+                                        <td><span class="badge badge-success">Full Match</span></td>
+                                        <td>
+                                            <span style="font-size: 0.875rem; color: var(--text-gray);">
+                                                Sudah selaras penuh
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Pengungkapan Emisi GRK Scope 2</strong>
+                                        </td>
+                                        <td><span class="badge badge-primary">POJK 51</span></td>
+                                        <td>GRI 305-2: Energy Indirect (Scope 2) GHG Emissions</td>
+                                        <td><span class="badge badge-info">GRI</span></td>
+                                        <td><span class="badge badge-success">Full Match</span></td>
+                                        <td>
+                                            <span style="font-size: 0.875rem; color: var(--text-gray);">
+                                                Sudah selaras penuh
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Risiko Iklim Fisik & Transisi</strong>
+                                        </td>
+                                        <td><span class="badge badge-primary">POJK 51</span></td>
+                                        <td>IFRS S2: Climate-related Risks and Opportunities</td>
+                                        <td><span class="badge badge-info">IFRS S2</span></td>
+                                        <td><span class="badge badge-warning">Partial</span></td>
+                                        <td>
+                                            <span style="font-size: 0.875rem; color: var(--text-gray);">
+                                                IFRS S2 meminta granularitas lebih tinggi pada scenario analysis
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Program Pengelolaan Limbah</strong>
+                                        </td>
+                                        <td><span class="badge badge-warning">PROPER</span></td>
+                                        <td>GRI 306: Waste</td>
+                                        <td><span class="badge badge-info">GRI</span></td>
+                                        <td><span class="badge badge-success">Full Match</span></td>
+                                        <td>
+                                            <span style="font-size: 0.875rem; color: var(--text-gray);">
+                                                Sudah selaras penuh
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Konsumsi Air</strong>
+                                        </td>
+                                        <td><span class="badge badge-warning">PROPER</span></td>
+                                        <td>GRI 303: Water and Effluents</td>
+                                        <td><span class="badge badge-info">GRI</span></td>
+                                        <td><span class="badge badge-warning">Partial</span></td>
+                                        <td>
+                                            <span style="font-size: 0.875rem; color: var(--text-gray);">
+                                                GRI meminta breakdown per sumber air (permukaan, tanah, laut)
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Program K3 & Keselamatan Kerja</strong>
+                                        </td>
+                                        <td><span class="badge badge-primary">POJK 51</span></td>
+                                        <td>GRI 403: Occupational Health and Safety</td>
+                                        <td><span class="badge badge-info">GRI</span></td>
+                                        <td><span class="badge badge-danger">No Match</span></td>
+                                        <td>
+                                            <span style="font-size: 0.875rem; color: var(--text-gray);">
+                                                POJK 51 tidak detail, GRI perlu: injury rate, lost days, fatalities
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Gap Analysis Summary -->
+                    <div class="card">
+                        <div class="card-header">📊 Ringkasan Gap Analysis</div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: 800; color: var(--secondary);">78%</div>
+                                <div style="font-size: 0.875rem; color: var(--text-gray);">Full Match</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: 800; color: var(--accent);">15%</div>
+                                <div style="font-size: 0.875rem; color: var(--text-gray);">Partial Match</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: 800; color: var(--danger);">7%</div>
+                                <div style="font-size: 0.875rem; color: var(--text-gray);">No Match</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="card">
+                        <div class="card-header">💡 Rekomendasi Tindakan</div>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div style="padding: 1rem; background: #fef3c7; border-radius: 8px; border-left: 4px solid var(--accent);">
+                                <div style="font-weight: 600; margin-bottom: 0.5rem;">
+                                    ⚠️ Gap Signifikan: K3 & Keselamatan Kerja
+                                </div>
+                                <div style="font-size: 0.875rem; line-height: 1.6; margin-bottom: 0.75rem;">
+                                    Untuk memenuhi GRI 403, Anda perlu menambahkan:
+                                </div>
+                                <ul style="font-size: 0.875rem; line-height: 1.6; margin-left: 1.5rem;">
+                                    <li>Data injury rate per 1,000 karyawan</li>
+                                    <li>Total hari kerja hilang (lost days)</li>
+                                    <li>Fatality rate (jika ada)</li>
+                                    <li>Jenis cedera yang paling umum</li>
+                                </ul>
+                                <button class="btn btn-sm btn-primary" style="margin-top: 0.75rem;">
+                                    ➕ Tambahkan ke To-do Laporan
+                                </button>
+                            </div>
+
+                            <div style="padding: 1rem; background: #dbeafe; border-radius: 8px; border-left: 4px solid var(--primary);">
+                                <div style="font-weight: 600; margin-bottom: 0.5rem;">
+                                    ℹ️ Partial Match: Konsumsi Air
+                                </div>
+                                <div style="font-size: 0.875rem; line-height: 1.6; margin-bottom: 0.75rem;">
+                                    Data konsumsi air sudah ada, namun GRI 303 meminta breakdown per sumber:
+                                </div>
+                                <ul style="font-size: 0.875rem; line-height: 1.6; margin-left: 1.5rem;">
+                                    <li>Air permukaan (sungai, danau)</li>
+                                    <li>Air tanah (sumur)</li>
+                                    <li>Air laut</li>
+                                    <li>Air PDAM</li>
+                                </ul>
+                                <button class="btn btn-sm btn-primary" style="margin-top: 0.75rem;">
+                                    ➕ Tambahkan ke To-do Laporan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ESGI INSIGHTS SCREEN -->
+                <div id="insights-screen" class="content-screen">
+                    <div class="page-header">
+                        <h1 class="page-title">ESGI Insights & Benchmarking</h1>
+                        <p class="page-description">
+                            Analisis mendalam terhadap kinerja keberlanjutan perusahaan vs rata-rata sektor
+                        </p>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <span>📊</span>
+                        <div>
+                            <strong>Data ESGI Dataset</strong><br>
+                            Insights ini dihasilkan dari analisis terhadap ESGI Dataset yang mencakup data keberlanjutan 
+                            dari ratusan perusahaan di Indonesia
+                        </div>
+                    </div>
+
+                    <!-- Score Overview -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon primary">📊</div>
+                                <div class="stat-trend up">↑ 5 poin</div>
+                            </div>
+                            <div class="stat-value">72</div>
+                            <div class="stat-label">ESGI Score Anda</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon success">📈</div>
+                            </div>
+                            <div class="stat-value">68</div>
+                            <div class="stat-label">Rata-rata Sektor Tekstil</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon success">⭐</div>
+                            </div>
+                            <div class="stat-value">+4</div>
+                            <div class="stat-label">Gap (Above Average)</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon warning">🎯</div>
+                            </div>
+                            <div class="stat-value">85</div>
+                            <div class="stat-label">Top 10% Sektor</div>
+                        </div>
+                    </div>
+
+                    <!-- Dimension Breakdown -->
+                    <div class="card">
+                        <div class="card-header">Breakdown per Dimensi ESG</div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 1.5rem;">
+                            
+                            <!-- Environmental -->
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                    <span style="font-weight: 600;">🌿 Environmental</span>
+                                    <span style="font-size: 1.5rem; font-weight: 800; color: var(--secondary);">75</span>
+                                </div>
+                                <div style="background: var(--bg-light); height: 12px; border-radius: 6px; overflow: hidden;">
+                                    <div style="width: 75%; height: 100%; background: linear-gradient(90deg, var(--secondary), var(--secondary-dark));"></div>
+                                </div>
+                                <div style="font-size: 0.75rem; color: var(--text-gray); margin-top: 0.5rem;">
+                                    Rata-rata sektor: 70 | <span style="color: var(--secondary);">↑ Above average</span>
+                                </div>
+                            </div>
+
+                            <!-- Social -->
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                    <span style="font-weight: 600;">👥 Social</span>
+                                    <span style="font-size: 1.5rem; font-weight: 800; color: var(--accent);">68</span>
+                                </div>
+                                <div style="background: var(--bg-light); height: 12px; border-radius: 6px; overflow: hidden;">
+                                    <div style="width: 68%; height: 100%; background: linear-gradient(90deg, var(--accent), #ea580c);"></div>
+                                </div>
+                                <div style="font-size: 0.75rem; color: var(--text-gray); margin-top: 0.5rem;">
+                                    Rata-rata sektor: 67 | <span style="color: var(--secondary);">↑ Slightly above</span>
+                                </div>
+                            </div>
+
+                            <!-- Governance -->
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                    <span style="font-weight: 600;">⚖️ Governance</span>
+                                    <span style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">73</span>
+                                </div>
+                                <div style="background: var(--bg-light); height: 12px; border-radius: 6px; overflow: hidden;">
+                                    <div style="width: 73%; height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-dark));"></div>
+                                </div>
+                                <div style="font-size: 0.75rem; color: var(--text-gray); margin-top: 0.5rem;">
+                                    Rata-rata sektor: 66 | <span style="color: var(--secondary);">↑ Above average</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Top Contributors -->
+                    <div class="card">
+                        <div class="card-header">🏆 Top 3 Indikator Terbaik Anda</div>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div style="padding: 1rem; background: var(--bg-light); border-radius: 8px; display: flex; align-items: center; gap: 1rem;">
+                                <div style="font-size: 2rem; font-weight: 800; color: var(--primary); min-width: 40px;">1</div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; margin-bottom: 0.25rem;">Pengungkapan Emisi GRK</div>
+                                    <div style="font-size: 0.875rem; color: var(--text-gray);">
+                                        Skor Anda: <strong>92</strong> | Sektor: 75
+                                    </div>
+                                </div>
+                                <div style="font-size: 1.5rem; color: var(--secondary);">+17</div>
+                            </div>
+
+                            <div style="padding: 1rem; background: var(--bg-light); border-radius: 8px; display: flex; align-items: center; gap: 1rem;">
+                                <div style="font-size: 2rem; font-weight: 800; color: var(--primary); min-width: 40px;">2</div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; margin-bottom: 0.25rem;">Pengelolaan Limbah B3</div>
+                                    <div style="font-size: 0.875rem; color: var(--text-gray);">
+                                        Skor Anda: <strong>88</strong> | Sektor: 72
+                                    </div>
+                                </div>
+                                <div style="font-size: 1.5rem; color: var(--secondary);">+16</div>
+                            </div>
+
+                            <div style="padding: 1rem; background: var(--bg-light); border-radius: 8px; display: flex; align-items: center; gap: 1rem;">
+                                <div style="font-size: 2rem; font-weight: 800; color: var(--primary); min-width: 40px;">3</div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; margin-bottom: 0.25rem;">Transparansi Tata Kelola</div>
+                                    <div style="font-size: 0.875rem; color: var(--text-gray);">
+                                        Skor Anda: <strong>85</strong> | Sektor: 70
+                                    </div>
+                                </div>
+                                <div style="font-size: 1.5rem; color: var(--secondary);">+15</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Areas for Improvement -->
+                    <div class="card">
+                        <div class="card-header">⚠️ Area yang Perlu Diperbaiki</div>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div style="padding: 1rem; background: #fee2e2; border-radius: 8px; display: flex; align-items: center; gap: 1rem;">
+                                <div style="font-size: 1.5rem;">❌</div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; margin-bottom: 0.25rem; color: #991b1b;">
+                                        Data Keselamatan Kerja (K3)
+                                    </div>
+                                    <div style="font-size: 0.875rem; color: #7f1d1d;">
+                                        Skor Anda: <strong>52</strong> | Sektor: 68 | <strong style="color: #991b1b;">-16 points</strong>
+                                    </div>
+                                    <div style="font-size: 0.875rem; margin-top: 0.5rem;">
+                                        💡 Rekomendasi: Tingkatkan dokumentasi injury rate dan lost days
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="padding: 1rem; background: #fef3c7; border-radius: 8px; display: flex; align-items: center; gap: 1rem;">
+                                <div style="font-size: 1.5rem;">⚠️</div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; margin-bottom: 0.25rem; color: #92400e;">
+                                        Program Diversity & Inclusion
+                                    </div>
+                                    <div style="font-size: 0.875rem; color: #78350f;">
+                                        Skor Anda: <strong>61</strong> | Sektor: 70 | <strong style="color: #92400e;">-9 points</strong>
+                                    </div>
+                                    <div style="font-size: 0.875rem; margin-top: 0.5rem;">
+                                        💡 Rekomendasi: Perkuat program diversity di level manajemen
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- SETTINGS SCREEN -->
+                <div id="settings-screen" class="content-screen">
+                    <div class="page-header">
+                        <h1 class="page-title">Pengaturan & Profil Organisasi</h1>
+                        <p class="page-description">
+                            Kelola profil perusahaan, pengguna, dan integrasi sistem
+                        </p>
+                    </div>
+
+                    <!-- Organization Profile -->
+                    <div class="card">
+                        <div class="card-header">🏢 Profil Organisasi</div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                            <div class="form-group">
+                                <label class="form-label">Nama Perusahaan</label>
+                                <input type="text" class="form-input" value="PT Tekstil Jaya Tbk">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Sektor (KBLI)</label>
+                                <select class="form-select">
+                                    <option selected>13 - Industri Tekstil</option>
+                                    <option>24 - Industri Logam Dasar</option>
+                                    <option>35 - Pengadaan Listrik, Gas</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Skala Perusahaan</label>
+                                <select class="form-select">
+                                    <option>UKM / SME</option>
+                                    <option>Perusahaan Besar</option>
+                                    <option selected>Emiten / Perusahaan Publik</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Status PROPER</label>
+                                <select class="form-select">
+                                    <option>Tidak Ikut</option>
+                                    <option selected>Peserta Aktif</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Emiten BEI (POJK 51)</label>
+                                <select class="form-select">
+                                    <option>Tidak</option>
+                                    <option selected>Ya, Wajib Lapor</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="margin-top: 1.5rem;">
+                            <button class="btn btn-primary">💾 Simpan Perubahan</button>
+                        </div>
+                    </div>
+
+                    <!-- Users & Roles -->
+                    <div class="card">
+                        <div class="card-header">
+                            👥 Users & Roles
+                            <button class="btn btn-sm btn-primary">➕ Invite User</button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nama</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Budi Santoso</td>
+                                        <td>budi.santoso@tekstiljaya.com</td>
+                                        <td><span class="badge badge-danger">Admin</span></td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                        <td><button class="btn btn-sm btn-secondary">Edit</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Siti Rahman</td>
+                                        <td>siti.rahman@tekstiljaya.com</td>
+                                        <td><span class="badge badge-warning">Compliance</span></td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                        <td><button class="btn btn-sm btn-secondary">Edit</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ahmad Wijaya</td>
+                                        <td>ahmad.wijaya@tekstiljaya.com</td>
+                                        <td><span class="badge badge-info">Viewer</span></td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                        <td><button class="btn btn-sm btn-secondary">Edit</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- API & Integrations -->
+                    <div class="card">
+                        <div class="card-header">🔑 Integrasi & API</div>
+                        <div class="form-group">
+                            <label class="form-label">API Key</label>
+                            <input type="text" class="form-input" value="sk_live_••••••••••••••••" disabled>
+                        </div>
+                        <button class="btn btn-secondary">🔑 Generate New API Key</button>
+                        <div class="alert alert-info" style="margin-top: 1rem;">
+                            <span>ℹ️</span>
+                            <div>
+                                <strong>Integrasi API</strong><br>
+                                API key digunakan untuk integrasi dengan sistem ERP, platform pihak ketiga, 
+                                atau untuk mengakses data melalui REST API
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Export -->
+                    <div class="card">
+                        <div class="card-header">📦 Export & Backup</div>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <button class="btn btn-secondary">
+                                📥 Export Compliance Data (Excel)
+                            </button>
+                            <button class="btn btn-secondary">
+                                📥 Export Dashboard Report (PDF)
+                            </button>
+                            <button class="btn btn-secondary">
+                                💾 Backup All Data
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // ====== NAVIGATION & SCREEN MANAGEMENT ======
+        
+        function handleLogin(e) {
+            e.preventDefault();
+            showScreen('onboarding-screen');
+        }
+
+        function handleOnboarding(e) {
+            e.preventDefault();
+            showScreen('app-container');
+            navigateTo('dashboard');
+        }
+
+        function skipOnboarding() {
+            showScreen('app-container');
+            navigateTo('dashboard');
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function navigateTo(screenName) {
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-screen') === screenName) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Show content screen
+            document.querySelectorAll('.content-screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenName + '-screen').classList.add('active');
+        }
+
+        // ====== SEARCH FUNCTIONALITY ======
+        
+        function performSearch() {
+            const searchResults = document.getElementById('search-results');
+            searchResults.style.display = 'block';
+            searchResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Simulate AI thinking
+            const answerCard = searchResults.querySelector('.card-body');
+            const originalContent = answerCard.innerHTML;
+            answerCard.innerHTML = '<div style="text-align: center; padding: 2rem;"><div class="loading" style="display: inline-block; border-color: var(--primary); border-top-color: transparent;"></div><div style="margin-top: 1rem; color: var(--text-gray);">AI sedang menganalisis regulasi...</div></div>';
+            
+            setTimeout(() => {
+                answerCard.innerHTML = originalContent;
+            }, 1500);
+        }
+
+        function fillSearchQuery(query) {
+            document.getElementById('search-query').value = query;
+            performSearch();
+        }
+
+        // ====== CHAT FUNCTIONALITY ======
+        
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const chatMessages = document.getElementById('chat-messages');
+            
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-message user';
+            userMsg.innerHTML = `
+                <div class="chat-avatar">BS</div>
+                <div class="chat-bubble">${message}</div>
+            `;
+            chatMessages.appendChild(userMsg);
+            
+            // Clear input
+            input.value = '';
+            
+            // Show AI typing indicator
+            const typingIndicator = document.createElement('div');
+            typingIndicator.className = 'chat-message';
+            typingIndicator.id = 'typing-indicator';
+            typingIndicator.innerHTML = `
+                <div class="chat-avatar">AI</div>
+                <div class="chat-bubble">
+                    <div class="loading" style="border-color: var(--border); border-top-color: var(--text-gray);"></div>
+                </div>
+            `;
+            chatMessages.appendChild(typingIndicator);
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Simulate AI response
+            setTimeout(() => {
+                typingIndicator.remove();
+                
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'chat-message';
+                aiMsg.innerHTML = `
+                    <div class="chat-avatar">AI</div>
+                    <div class="chat-bubble">
+                        Terima kasih atas pertanyaannya! Berdasarkan analisis regulasi lebih lanjut, 
+                        saya dapat memberikan detail tambahan mengenai ${message.toLowerCase()}.
+                    </div>
+                `;
+                chatMessages.appendChild(aiMsg);
+                
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 2000);
+        }
+
+        // Allow Enter to send message
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatInput = document.getElementById('chat-input');
+            if (chatInput) {
+                chatInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        sendChatMessage();
+                    }
+                });
+            }
+        });
+
+        // ====== KNOWLEDGE GRAPH VISUALIZATION ======
+        
+        function initializeKnowledgeGraph() {
+            const svg = document.getElementById('knowledge-graph');
+            if (!svg) return;
+
+            const width = svg.clientWidth;
+            const height = svg.clientHeight;
+
+            // Sample nodes - Indonesian ESG regulations
+            const nodes = [
+                { id: 'uu32', label: 'UU 32/2009', x: width * 0.5, y: height * 0.15, type: 'uu', radius: 35 },
+                { id: 'pojk51', label: 'POJK 51', x: width * 0.25, y: height * 0.35, type: 'pojk', radius: 30 },
+                { id: 'proper', label: 'PROPER', x: width * 0.75, y: height * 0.35, type: 'proper', radius: 30 },
+                { id: 'pp22', label: 'PP 22/2021', x: width * 0.5, y: height * 0.5, type: 'uu', radius: 25 },
+                { id: 'gri', label: 'GRI 305', x: width * 0.15, y: height * 0.75, type: 'global', radius: 24 },
+                { id: 'ifrs', label: 'IFRS S2', x: width * 0.4, y: height * 0.8, type: 'global', radius: 24 },
+                { id: 'tcfd', label: 'TCFD', x: width * 0.65, y: height * 0.75, type: 'global', radius: 22 },
+                { id: 'gri306', label: 'GRI 306', x: width * 0.85, y: height * 0.65, type: 'global', radius: 20 },
+            ];
+
+            // Sample edges
+            const edges = [
+                { from: 'pojk51', to: 'uu32', label: 'mengacu' },
+                { from: 'proper', to: 'uu32', label: 'turunan' },
+                { from: 'pp22', to: 'uu32', label: 'turunan' },
+                { from: 'gri', to: 'pojk51', label: 'mapping' },
+                { from: 'ifrs', to: 'pojk51', label: 'mapping' },
+                { from: 'tcfd', to: 'proper', label: 'mapping' },
+                { from: 'ifrs', to: 'proper', label: 'mapping' },
+                { from: 'gri306', to: 'proper', label: 'mapping' },
+                { from: 'pp22', to: 'proper', label: 'terkait' },
+            ];
+
+            const colors = {
+                uu: '#3b82f6',
+                pojk: '#10b981',
+                proper: '#f59e0b',
+                global: '#8b5cf6'
+            };
+
+            // Clear existing content (except defs)
+            const defs = svg.querySelector('defs');
+            svg.innerHTML = '';
+            if (defs) svg.appendChild(defs);
+
+            // Draw edges
+            edges.forEach(edge => {
+                const fromNode = nodes.find(n => n.id === edge.from);
+                const toNode = nodes.find(n => n.id === edge.to);
+                
+                if (fromNode && toNode) {
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', fromNode.x);
+                    line.setAttribute('y1', fromNode.y);
+                    line.setAttribute('x2', toNode.x);
+                    line.setAttribute('y2', toNode.y);
+                    line.setAttribute('stroke', '#cbd5e1');
+                    line.setAttribute('stroke-width', '2');
+                    line.setAttribute('marker-end', 'url(#arrowhead)');
+                    line.style.opacity = '0.6';
+                    svg.appendChild(line);
+                }
+            });
+
+            // Draw nodes
+            nodes.forEach(node => {
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                g.setAttribute('cursor', 'pointer');
+                g.onclick = () => showNodeDetail(node);
+                g.onmouseenter = () => {
+                    circle.setAttribute('stroke-width', '4');
+                    circle.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.2))';
+                };
+                g.onmouseleave = () => {
+                    circle.setAttribute('stroke-width', '3');
+                    circle.style.filter = 'none';
+                };
+
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', node.x);
+                circle.setAttribute('cy', node.y);
+                circle.setAttribute('r', node.radius);
+                circle.setAttribute('fill', colors[node.type]);
+                circle.setAttribute('stroke', 'white');
+                circle.setAttribute('stroke-width', '3');
+                circle.style.transition = 'all 0.2s';
+
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', node.x);
+                text.setAttribute('y', node.y + node.radius + 18);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('font-size', '13');
+                text.setAttribute('font-weight', '700');
+                text.setAttribute('fill', '#1e293b');
+                text.textContent = node.label;
+
+                g.appendChild(circle);
+                g.appendChild(text);
+                svg.appendChild(g);
+            });
+        }
+
+        function showNodeDetail(node) {
+            const detailDiv = document.getElementById('node-detail');
+            
+            const details = {
+                'uu32': {
+                    title: 'UU No. 32 Tahun 2009',
+                    subtitle: 'Perlindungan dan Pengelolaan Lingkungan Hidup',
+                    content: 'Undang-undang payung yang mengatur seluruh aspek perlindungan lingkungan di Indonesia. Menjadi dasar hukum untuk PROPER dan berbagai peraturan turunan.',
+                    link: 'https://jdih.kemenkeu.go.id'
+                },
+                'pojk51': {
+                    title: 'POJK 51/POJK.03/2017',
+                    subtitle: 'Penerapan Keuangan Berkelanjutan',
+                    content: 'Mewajibkan LJK, Emiten, dan Perusahaan Publik menyusun Laporan Keberlanjutan. Mengatur aspek ESG dalam pelaporan keuangan.',
+                    link: 'https://ojk.go.id'
+                },
+                'proper': {
+                    title: 'PROPER',
+                    subtitle: 'Program Penilaian Peringkat Kinerja Perusahaan',
+                    content: 'Program penilaian kinerja lingkungan oleh KLHK dengan peringkat: Emas, Hijau, Biru, Merah, Hitam.',
+                    link: 'https://klhk.go.id'
+                },
+                'pp22': {
+                    title: 'PP 22/2021',
+                    subtitle: 'Penyelenggaraan Perlindungan dan Pengelolaan Lingkungan Hidup',
+                    content: 'Peraturan pelaksana UU 32/2009 yang mengatur lebih detail tentang perizinan lingkungan, AMDAL, dan instrumen pencegahan pencemaran.',
+                    link: 'https://jdih.kemenkeu.go.id'
+                },
+                'gri': {
+                    title: 'GRI 305',
+                    subtitle: 'Emissions (GRI Standards)',
+                    content: 'Standar pelaporan emisi GHG global yang mencakup direct emissions (Scope 1), indirect emissions (Scope 2), dan value chain emissions (Scope 3).',
+                    link: 'https://globalreporting.org'
+                },
+                'ifrs': {
+                    title: 'IFRS S2',
+                    subtitle: 'Climate-related Disclosures',
+                    content: 'Standar pengungkapan terkait iklim yang diterbitkan ISSB. Fokus pada risiko dan peluang iklim yang material secara finansial.',
+                    link: 'https://ifrs.org'
+                },
+                'tcfd': {
+                    title: 'TCFD',
+                    subtitle: 'Task Force on Climate-related Financial Disclosures',
+                    content: 'Framework pengungkapan risiko iklim yang fokus pada: Governance, Strategy, Risk Management, dan Metrics & Targets.',
+                    link: 'https://fsb-tcfd.org'
+                },
+                'gri306': {
+                    title: 'GRI 306',
+                    subtitle: 'Waste (GRI Standards)',
+                    content: 'Standar pelaporan pengelolaan limbah global yang mencakup waste generation, waste diverted from disposal, dan waste directed to disposal.',
+                    link: 'https://globalreporting.org'
+                }
+            };
+
+            const detail = details[node.id];
+            if (detail) {
+                detailDiv.innerHTML = `
+                    <div class="card-header">${detail.title}</div>
+                    <div class="card-body">
+                        <div style="font-weight: 600; color: var(--text-gray); margin-bottom: 1rem; font-size: 0.9375rem;">
+                            ${detail.subtitle}
+                        </div>
+                        <p style="line-height: 1.8; margin-bottom: 1.5rem;">
+                            ${detail.content}
+                        </p>
+                        <div style="display: flex; gap: 0.75rem;">
+                            <button class="btn btn-sm btn-primary" onclick="alert('Navigasi ke detail pasal')">
+                                📄 Lihat Detail di JDIH
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="alert('Fitur ini akan menambahkan ke checklist')">
+                                ➕ Tambah ke Checklist
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Initialize graph when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeKnowledgeGraph();
+            
+            // Re-initialize on window resize
+            let resizeTimeout;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(initializeKnowledgeGraph, 200);
+            });
+        });
+
+        // ====== DEMO AUTO-PLAY ======
+        
+        // Optional: Auto-advance through screens for demo purposes
+        // Uncomment to enable demo mode
+        /*
+        let demoStep = 0;
+        const demoSteps = ['login-screen', 'onboarding-screen', 'app-container'];
+        
+        function runDemo() {
+            if (demoStep < demoSteps.length) {
+                setTimeout(() => {
+                    if (demoStep === 0) {
+                        showScreen('onboarding-screen');
+                    } else if (demoStep === 1) {
+                        showScreen('app-container');
+                        navigateTo('dashboard');
+                    } else if (demoStep === 2) {
+                        navigateTo('search');
+                    }
+                    demoStep++;
+                    runDemo();
+                }, 3000);
+            }
+        }
+        
+        // Start demo after page load
+        setTimeout(runDemo, 2000);
+        */
+
+    </script>
+
+</body>
+</html>
